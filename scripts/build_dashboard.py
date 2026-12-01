@@ -167,7 +167,7 @@ def dashboard():
     gx, gy = 488, 272
     p.append(panel(gx, gy, 688, 236, 16, PANEL2))
     p.append(f'<text x="{gx + 22}" y="{gy + 40}" font-family="SG" font-size="{T_SUB}" fill="{TEXT}">Experience</text>')
-    jobs = [("Mach-AI", "Intern, AI features for DealPilot", CYAN, True),
+    jobs = [("Mach-AI", "AI Engineer Intern", CYAN, True),
             ("Endless Moments", "Software Engineer Intern", PURPLE, False),
             ("Neuramod", "Software Developer Intern", PINK, False),
             ("ASU", "Undergraduate TA, CSE 360", GREEN, False)]
