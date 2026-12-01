@@ -1,0 +1,43 @@
+name: Update profile stats
+
+on:
+  schedule:
+    - cron: "17 11 * * *"
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "scripts/**"
+      - ".github/workflows/update-profile.yml"
+
+permissions:
+  contents: write
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install tools
+        run: |
+          pip install -r scripts/requirements.txt
+          npm install --prefix .fonts @fontsource/tinos
+
+      - name: Refresh repo count and languages
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          PROFILE_USER: manaswichowdary
+          FONTS_DIR: ${{ github.workspace }}/.fonts/node_modules/@fontsource
+        run: python scripts/update_profile.py
+
+      - name: Commit changes
+        run: |
+          git config user.name manaswichowdary
+          git config user.email mmakkena@asu.edu
+          git add -A
+          git diff --cached --quiet || { git commit -m "Update profile stats" && git push; }
