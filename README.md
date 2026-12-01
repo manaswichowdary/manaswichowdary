@@ -9,7 +9,7 @@
 </p>
 
 <p align="center">
-  <img src="assets/auto/dashboard-ff7ecd97.svg" width="100%" alt="Dot portrait of Manaswi with stats: 19 public repos, 3 internships, 2nd place at DevHacks 2026, graduating December 2026, experience and languages">
+  <img src="assets/auto/dashboard-d0e8785b.svg" width="100%" alt="Dot portrait of Manaswi with stats: 19 public repos, 3 internships, 2nd place at DevHacks 2026, graduating December 2026, experience and languages">
 </p>
 
 <br>
